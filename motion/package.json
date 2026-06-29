@@ -1,0 +1,12 @@
+{
+  "name": "motion",
+  "version": "0.1.0",
+  "description": "Deterministic HTML -> MP4 motion graphics renderer",
+  "type": "module",
+  "scripts": {
+    "render": "node render.js"
+  },
+  "dependencies": {
+    "puppeteer-core": "^23.0.0"
+  }
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: transparent; width: 1920px; height: 1080px; overflow: hidden; }
+  .lower-third {
+    position: absolute; left: 80px; bottom: 100px;
+    font-family: system-ui, sans-serif; color: white;
+    background: rgba(10, 10, 10, 0.75); padding: 24px 40px; border-radius: 8px;
+    opacity: 0; transform: translateY(20px);
+  }
+  .lower-third .name { font-size: 42px; font-weight: 700; }
+  .lower-third .role { font-size: 24px; opacity: 0.8; }
+</style>
+</head>
+<body>
+  <!-- data-duration is the composition length in seconds, read by render.js -->
+  <div data-duration="4">
+    <div class="lower-third" data-enter="0.3" data-exit="3.5" data-ease="out-cubic">
+      <div class="name">Jane Doe</div>
+      <div class="role">Product Lead</div>
+    </div>
+  </div>
+
+  <script>
+    const el = document.querySelector(".lower-third");
+    const enter = Number(el.dataset.enter);
+    const exit = Number(el.dataset.exit);
+    const transition = 0.4;
+
+    // Virtual clock hook: render.js calls this once per frame instead of
+    // relying on real elapsed time, so the render is deterministic.
+    window.__studioSetTime = function (t) {
+      let opacity = 0;
+      let y = 20;
+      if (t >= enter && t < enter + transition) {
+        const p = (t - enter) / transition;
+        opacity = p;
+        y = 20 * (1 - p);
+      } else if (t >= enter + transition && t < exit) {
+        opacity = 1;
+        y = 0;
+      } else if (t >= exit && t < exit + transition) {
+        const p = (t - exit) / transition;
+        opacity = 1 - p;
+        y = -10 * p;
+      }
+      el.style.opacity = String(opacity);
+      el.style.transform = `translateY(${y}px)`;
+    };
+    window.__studioSetTime(0);
+  </script>
+</body>
+</html>

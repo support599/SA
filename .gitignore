@@ -1,0 +1,13 @@
+media/*
+!media/.gitkeep
+edit/*
+!edit/.gitkeep
+motion/out/*
+!motion/out/.gitkeep
+*.words.json
+
+__pycache__/
+*.pyc
+.venv/
+
+node_modules/
